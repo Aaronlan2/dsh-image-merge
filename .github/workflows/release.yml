@@ -1,0 +1,73 @@
+name: Release
+
+# A tag is the release trigger: `git tag v1.0.0 && git push origin v1.0.0`.
+# The workflow decides nothing about the version; it verifies that the tag and
+# package.json agree, packs the artifact the market links to, and publishes it.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check the tag against package.json
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match package.json version ${version}; expected v${version}"
+            exit 1
+          fi
+
+      - name: Preflight
+        run: node scripts/preflight.mjs "${GITHUB_REF_NAME}"
+
+      - name: Pack the release artifact
+        run: node scripts/pack-release.mjs dist
+
+      - name: Keep a versioned copy of the same archive
+        run: cp "dist/dsh-image-merge.tgz" "dist/dsh-image-merge-${GITHUB_REF_NAME#v}.tgz"
+
+      - name: Verify the artifact
+        run: node scripts/verify-release.mjs dist/dsh-image-merge.tgz "${GITHUB_REF_NAME#v}"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes \
+            dist/dsh-image-merge.tgz \
+            "dist/dsh-image-merge-${GITHUB_REF_NAME#v}.tgz" \
+            dist/SHA256SUMS
+
+      - name: Summarize
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          {
+            echo "### Released \`${GITHUB_REF_NAME}\`"
+            echo ""
+            echo "- Source install: \`dsh plugin --profile <profile> add github:${GITHUB_REPOSITORY}\`"
+            echo "- Tarball install: \`dsh plugin --profile <profile> add https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/dsh-image-merge.tgz\`"
+            echo "- Checksums: \`SHA256SUMS\` beside the archive"
+            echo ""
+            echo "The market reads \`package.json\` at the tagged commit for version \`${version}\`."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -36,6 +36,12 @@
     "icon.svg",
     "README.md"
   ],
+  "scripts": {
+    "preflight": "node scripts/preflight.mjs",
+    "pack": "node scripts/pack-release.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "version:bump": "node scripts/bump-version.mjs"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

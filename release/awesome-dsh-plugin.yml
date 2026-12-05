@@ -1,0 +1,7 @@
+url: https://github.com/Aaronlan2/dsh-image-merge
+name: Aaronlan2/dsh-image-merge
+category: ui
+description:
+  en: 'Adds a collage control to the composer tool row: upload, paste, or drop images, arrange them in a grid, a row, or a column, replace single images, add a title and per-image captions, move and resize frames by hand, then download, copy, or insert the result into the composer.'
+  zh: '在输入框工具栏加一个拼图按钮：上传、粘贴或拖放图片，按网格、横向或纵向排列，可单张替换，加总标题与逐图标注，手动移动和缩放画框，最后下载、复制或插入输入框。'
+tarball: https://github.com/Aaronlan2/dsh-image-merge/releases/latest/download/dsh-image-merge.tgz

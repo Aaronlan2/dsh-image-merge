@@ -1,5 +1,8 @@
 # dsh-image-merge
 
+[![Release](https://github.com/Aaronlan2/dsh-image-merge/actions/workflows/release.yml/badge.svg)](https://github.com/Aaronlan2/dsh-image-merge/actions/workflows/release.yml)
+[![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
+
 A DeepSeek Harness bundle that adds a **collage** control to the composer tool
 row, beside the `+` button. Upload, paste, or drop several pictures, arrange them
 in a grid, adjust each one, preview the result, then download it, copy it, or
@@ -123,3 +126,45 @@ composer**.
 
 None on the Host side. Every option lives in the editor and is per-session;
 only the defaults are persisted.
+
+## Release
+
+The version in `package.json` is the release version, and a `v<version>` tag is
+the release trigger. Pushing the tag runs
+[the release workflow](.github/workflows/release.yml), which refuses to publish
+unless the tag matches `package.json`, then packs the tarball, verifies it, and
+attaches it to a GitHub Release.
+
+```sh
+npm run version:bump -- patch   # or minor, major, or an exact version
+git add package.json && git commit -m "Release 1.0.1"
+git tag v1.0.1 && git push origin main --follow-tags
+```
+
+The release carries three assets:
+
+| Asset | Purpose |
+|---|---|
+| `dsh-image-merge.tgz` | The archive whose name carries no version, which is what `releases/latest/download/` resolves. |
+| `dsh-image-merge-<version>.tgz` | The same bytes, kept under a versioned name for the record. |
+| `SHA256SUMS` | The digest of `dsh-image-merge.tgz`. |
+
+Run the same checks locally before tagging:
+
+```sh
+npm run preflight      # tag/version agreement, installable patch, packed file list
+npm run pack           # write dist/dsh-image-merge.tgz and dist/SHA256SUMS
+npm run verify:release -- dist/dsh-image-merge.tgz <version>
+```
+
+### Marketplace listing
+
+The community market reads two things from this repository: the `dsh-plugin`
+topic, and a `dsh.bundle.patch` declaration in `package.json`. The curated
+listing is a one-file pull request to
+[`awesome-dsh-plugin/awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin);
+the entry to submit is kept at
+[`release/awesome-dsh-plugin.yml`](release/awesome-dsh-plugin.yml) and is copied
+there as `data/plugins/Aaronlan2__dsh-image-merge.yml`. Re-check it whenever the
+plugin's behaviour changes, because the market verifies the description against
+the code.
