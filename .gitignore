@@ -5,6 +5,9 @@ dist/
 # Working notes for local UI review, not part of the plugin
 .ui-review/
 
+# Personal development skill, kept on disk but out of the repository
+/.dsh/
+
 # Operating system and editor clutter
 .DS_Store
 Thumbs.db

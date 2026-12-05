@@ -190,10 +190,6 @@ npm run pack           # write dist/dsh-image-merge.tgz and dist/SHA256SUMS
 npm run verify:release -- dist/dsh-image-merge.tgz <version>
 ```
 
-The same procedure is written for agents as the project skill
-[`dsh-plugin-release`](.dsh/skills/dsh-plugin-release/SKILL.md), which DSH
-discovers from `.dsh/skills` whenever this repository is the working directory.
-
 ### Marketplace listing
 
 The community market reads two things from this repository: the `dsh-plugin`

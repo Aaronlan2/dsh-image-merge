@@ -145,10 +145,6 @@ npm run pack           # 写出 dist/dsh-image-merge.tgz 和 dist/SHA256SUMS
 npm run verify:release -- dist/dsh-image-merge.tgz <version>
 ```
 
-同一套流程也写给 agent 看，作为项目技能
-[`dsh-plugin-release`](.dsh/skills/dsh-plugin-release/SKILL.md)：只要本仓库是工作目录，DSH 就会从
-`.dsh/skills` 发现它。
-
 ### 市场上架
 
 社区市场从这个仓库读两样东西：`dsh-plugin` topic，以及 `package.json` 里的 `dsh.bundle.patch` 声明。
