@@ -104,7 +104,7 @@ function checkExports(manifest) {
 function checkPacked(manifest, packed) {
   // DSH reads the patch to install, and the locale metadata and icon to show the
   // plugin before it is activated, so each must survive packaging.
-  const required = new Set(['package.json', 'locale/en.json', 'locale/zh.json'])
+  const required = new Set(['package.json', 'locale/en.json', 'locale/zh.json', 'locale/zh-Hant.json'])
   if (typeof manifest.dsh?.bundle?.patch === 'string') {
     required.add(manifest.dsh.bundle.patch.replace(/^\.\//, ''))
   }

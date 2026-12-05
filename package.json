@@ -34,7 +34,9 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "README.en.md",
+    "README.zh-Hant.md"
   ],
   "scripts": {
     "preflight": "node scripts/preflight.mjs",

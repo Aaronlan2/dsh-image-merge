@@ -65,7 +65,7 @@ if (typeof patch !== 'string' || patch.length === 0) {
 
 // DSH reads the locale metadata and the icon to show the plugin before it is
 // activated, and the Client half is what the user actually sees.
-for (const path of ['package/locale/en.json', 'package/locale/zh.json', 'package/icon.svg']) {
+for (const path of ['package/locale/en.json', 'package/locale/zh.json', 'package/locale/zh-Hant.json', 'package/icon.svg']) {
   if (!present.has(path)) fail(`${path} is missing from the archive.`)
 }
 

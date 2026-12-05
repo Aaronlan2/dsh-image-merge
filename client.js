@@ -11,6 +11,10 @@
  * Output limits are configurable (max width, max height, max area, max bytes,
  * combined) and persisted as defaults in `localStorage`; every field can be
  * pushed into the defaults from the editor.
+ *
+ * Copy follows the DSH UI language: the strings live in Simplified Chinese,
+ * Traditional Chinese, and English dictionaries, and this bundle registers the
+ * Traditional Chinese language definition DSH does not ship.
  */
 
 window.__ModuleLoader__.load({
@@ -74,6 +78,14 @@ window.__ModuleLoader__.load({
     const MIME = { png: 'image/png', jpeg: 'image/jpeg', webp: 'image/webp' }
     const EXT = { png: 'png', jpeg: 'jpg', webp: 'webp' }
     const DRAG_TYPE = 'application/x-dsh-image-merge-index'
+    /**
+     * The Traditional Chinese language pack this bundle contributes. DSH ships
+     * Simplified Chinese and English, so a bundle that has Traditional text
+     * registers the definition as well as the dictionary; DSH then offers it in
+     * Settings → General → Language. The fallback is the Simplified dictionary,
+     * which reads better for a Traditional reader than English would.
+     */
+    const TRADITIONAL = { id: 'zh-Hant', label: '繁體中文', fallback: 'zh' }
 
     const zh = {
       'trigger.label': '拼图',
@@ -225,6 +237,164 @@ window.__ModuleLoader__.load({
       "guide.free": "自由编辑：点预览右上角「自由编辑」，即可拖动图片改位置、拖四角圆圈改大小、滚轮缩放；「重置摆放」或改动排列方式会回到自动排列。",
       "guide.text": "文字：在「文字」页签里设置标题与标注的字号、字体、字重和对齐方式。",
       "guide.export": "导出：底部可以下载、复制到剪贴板或插入输入框，输出上限在左下角「默认设置」里调整。",
+      "language.label": "界面语言",
+      "language.auto": "跟随 DSH",
+      "language.hint": "只影响拼图界面，不会改变 DSH 其他部分的语言。",
+    }
+
+    const zhHant = {
+      'trigger.label': '拼圖',
+      'trigger.title': '拼圖：上傳、貼上或拖放多張圖片，拼成一張',
+      'dialog.title': '拼圖',
+      'dialog.limit': '輸出上限可在左下角設定中調整',
+      'dialog.subtitle': '排列、標註與匯出圖片',
+      'dialog.close': '關閉',
+      'dropzone.title': '點選新增或拖入圖片',
+      'dropzone.hint': '支援直接貼上圖片',
+      'list.empty': '尚無圖片',
+      'list.clear': '清除所有圖片',
+      'list.captionPlaceholder': '新增圖片標註…',
+      'list.up': '上移',
+      'list.down': '下移',
+      'list.remove': '移除',
+      'list.zoom': '縮放',
+      'list.reset': '重設這張圖片',
+      'list.dragHint': '拖曳縮圖可排序',
+      'preview.empty': '新增圖片後，這裡會顯示拼圖結果',
+      'preview.zoomIn': '放大',
+      'preview.zoomOut': '縮小',
+      'preview.fit': '符合視窗',
+      'preview.actual': '實際像素',
+      'preview.prev': '上一張',
+      'preview.next': '下一張',
+      'preview.hint': '滾輪縮放 · 拖曳調整 · 按兩下符合視窗',
+      'options.arrangement': '排列方式',
+      'options.arrangement.grid': '網格',
+      'options.arrangement.vertical': '縱向',
+      'options.arrangement.horizontal': '橫向',
+      'options.columns': '欄數',
+      'options.rows': '列數',
+      'options.auto': '自動',
+      'options.gap': '儲存格間距',
+      'options.padding': '外邊距',
+      'options.radius': '圓角',
+      'options.background': '背景色',
+      'options.captionSize': '標註字級',
+      'options.titleSize': '標題字級',
+      'options.captionGap': '文字與圖片間距',
+      'options.align': '文字對齊',
+      'options.align.left': '靠左',
+      'options.align.center': '置中',
+      'options.align.right': '靠右',
+      'options.title': '總標題',
+      'options.titlePlaceholder': '新增拼圖標題（選填）',
+      'options.format': '格式',
+      'options.quality': '壓縮品質',
+      'options.width': '輸出寬度',
+      'options.widthPlaceholder': '自動調整',
+      'settings.open': '預設設定',
+      'settings.title': '預設設定',
+      'settings.hint': '這裡儲存的值會成為下次開啟拼圖時的初始值。',
+      'settings.maxWidth': '最大寬度',
+      'settings.maxHeight': '最大高度',
+      'settings.maxArea': '最大面積',
+      'settings.maxBytes': '最大檔案大小',
+      'settings.off': '不限',
+      'settings.reset': '還原內建設定',
+      'settings.close': '關閉',
+      'settings.saved': '已儲存',
+      'defaults.save': '覆寫此項預設值',
+      'defaults.saved': '已設為預設',
+      'action.download': '下載',
+      'action.copy': '複製',
+      'action.copying': '正在複製…',
+      'action.copied': '已複製',
+      'action.insert': '插入輸入框',
+      'error.noImages': '請先新增至少一張圖片',
+      'error.decode': '無法讀取這張圖片：',
+      'error.encode': '編碼失敗，請重試',
+      'error.copy': '複製失敗，請檢查剪貼簿權限',
+      'error.insert': '插入失敗：目前輸入框暫時不接受圖片',
+      'ok.downloaded': '已儲存到下載資料夾',
+      'ok.inserted': '已插入輸入框',
+      'busy.working': '處理中…',
+      'busy.replacing': '正在替換圖片…',
+      'unit.px': 'px',
+      'unit.mb': 'MB',
+      'list.title': '圖片',
+      'list.add': '新增圖片',
+      'list.replace': '替換圖片',
+      'list.captionLabel': '圖片標註',
+      'list.emptyHint': '新增多張圖片，開始製作拼圖',
+      'preview.title': '預覽',
+      'preview.emptyHint': '新增圖片後即可調整版面、加入標註，並匯出成一張圖片。',
+      'preview.noSize': '等待新增圖片',
+      'tabs.layout': '版面',
+      'tabs.text': '文字',
+      'tabs.export': '匯出設定',
+      'options.titleLabel': '拼圖參數',
+      'section.arrangement': '圖片排列',
+      'section.spacing': '間距與圓角',
+      'section.canvas': '畫布',
+      'section.title': '拼圖標題',
+      'section.captions': '圖片標註',
+      'section.file': '檔案設定',
+      'section.dimensions': '輸出尺寸',
+      'section.limits': '尺寸限制',
+      'options.gridHint': '網格使用等大的方形儲存格，欄與列留空時會自動排列。',
+      'options.stripHint': '橫向與縱向排列會保留圖片的原始比例。',
+      'options.captionHint': '在左側圖片清單中填寫每張圖片的標註。',
+      'options.pngHint': 'PNG 為無損格式，無需設定壓縮品質。',
+      'options.limitsHint': '超過限制時會自動縮小，留空表示不限。',
+      'settings.done': '完成',
+      'defaults.hint': '點選參數旁的儲存圖示，可覆寫該項預設值',
+      'ok.replaced': '已替換圖片，標註與順序皆已保留',
+      'options.titleColor': '標題顏色',
+      'options.captionColor': '標註顏色',
+      'options.titleFont': '標題字型',
+      'options.titleWeight': '標題字重',
+      'options.captionFont': '標註字型',
+      'options.captionWeight': '標註字重',
+      'options.font.system': '系統預設',
+      'options.font.sans': '無襯線',
+      'options.font.yahei': '微軟雅黑',
+      'options.font.pingfang': '蘋方',
+      'options.font.noto': '思源黑體',
+      'options.font.serif': '襯線',
+      'options.font.song': '宋體',
+      'options.font.kai': '楷體',
+      'options.font.hei': '黑體',
+      'options.font.georgia': 'Georgia',
+      'options.font.mono': '等寬',
+      'options.weight.light': '細體',
+      'options.weight.regular': '標準',
+      'options.weight.medium': '中等',
+      'options.weight.semibold': '半粗',
+      'options.weight.bold': '粗體',
+      'free.enter': '自由編輯',
+      'free.exit': '退出自由編輯',
+      'free.reset': '重設擺放',
+      'free.hint': '拖曳圖片可改位置 · 拖曳四角圓圈可改大小 · 滾輪縮放 · 按住 Shift 鎖定比例',
+      'color.open': '開啟顏色選擇器',
+      'color.picker': '選擇顏色',
+      'color.hex': '十六進位顏色值',
+      'color.area': '飽和度與明度',
+      'color.hue': '色相',
+      'color.eyedropper': '從螢幕取色',
+      'color.presets': '常用顏色',
+      'guide.open': '使用指南',
+      'guide.title': '使用指南',
+      'guide.close': '關閉指南',
+      'guide.add': '新增圖片：點選左側區域選擇檔案，或把圖片拖進來，也可以直接按 Ctrl+V 貼上。',
+      'guide.reorder': '調整順序：把縮圖拖到目標位置即可換序，也可以用縮圖上的上下箭頭；自由編輯時畫框重疊，排在後面的圖片會蓋在上面。',
+      'guide.adjust': '單張微調：選取圖片後拖曳右側「縮放」滑桿，或直接在預覽裡拖曳這張圖片。',
+      'guide.replace': '替換圖片：點選縮圖右下角的替換按鈕，標註和排序都會保留。',
+      'guide.free': '自由編輯：點選預覽右上角「自由編輯」，即可拖曳圖片改位置、拖曳四角圓圈改大小、滾輪縮放；「重設擺放」或變更排列方式會回到自動排列。',
+      'guide.text': '文字：在「文字」分頁裡設定標題與標註的字級、字型、字重和對齊方式。',
+      'guide.export': '匯出：底部可以下載、複製到剪貼簿或插入輸入框，輸出上限在左下角「預設設定」裡調整。',
+      'language.label': '介面語言',
+      'language.auto': '跟隨 DSH',
+      'language.hint': '只影響拼圖介面，不會改變 DSH 其他部分的語言。',
     }
 
     const en = {
@@ -377,7 +547,26 @@ window.__ModuleLoader__.load({
       "guide.free": "Free edit: use the button at the top right of the preview to drag images, resize one by a corner circle, and zoom it with the wheel. Reset placement, or any change to the arrangement, returns to the automatic layout.",
       "guide.text": "Text: the Text tab sets the size, family, weight, and alignment of the title and the captions.",
       "guide.export": "Export: download, copy, or insert into the composer from the footer; output limits live in Default settings at the bottom left.",
+      "language.label": "Interface language",
+      "language.auto": "Follow DSH",
+      "language.hint": "Affects the collage only; the rest of DSH keeps its own language.",
     }
+
+    /**
+     * Languages the editor can draw its own copy from. `auto` defers to the DSH
+     * locale; the other three pin this editor regardless of the DSH choice. The
+     * `auto` entry names a dictionary key because "follow DSH" reads differently
+     * in each language, while a language always names itself.
+     */
+    const LANGUAGES = [
+      { value: 'auto', key: 'language.auto' },
+      { value: 'zh', label: '简体中文' },
+      { value: 'zh-Hant', label: '繁體中文' },
+      { value: 'en', label: 'English' },
+    ]
+
+    /** Dictionaries each explicit choice reads, in fallback order. */
+    const DICTIONARIES = { zh: [zh, en], 'zh-Hant': [zhHant, zh, en], en: [en] }
 
     const CSS = `
 .dim-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:28px;padding:0 10px;border:0;border-radius:var(--dsw-radius-md,8px);background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;line-height:1;cursor:pointer}
@@ -606,6 +795,10 @@ window.__ModuleLoader__.load({
 .dim-sheet-title{font-size:14px;font-weight:600;margin:0;flex:1}
 .dim-sheet-hint{font-size:12px;color:var(--dsw-alias-label-secondary);line-height:20px;margin:0 0 18px}
 .dim-sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* The language choice governs the whole sheet, so it sits above the grid's
+   paired fields and spans both columns. */
+.dim-sheet-language{grid-column:1/-1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.dim-sheet-language-hint{margin:0;color:var(--dsw-alias-label-secondary);font-size:11px;line-height:17px}
 .dim-sheet-foot{display:flex;justify-content:space-between;gap:8px;flex:none;border-top:1px solid var(--dsw-alias-border-l1);padding:16px 20px}
 .dim-sheet-guide{width:min(460px,calc(100% - 32px))}
 .dim-guide-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -656,6 +849,8 @@ window.__ModuleLoader__.load({
       captionFont: 'default',
       captionWeight: 400,
       captionGap: 8,
+      /** The editor's own language; `auto` follows the DSH UI language. */
+      language: 'auto',
       align: 'center',
       width: 0,
       maxWidth: 4096,
@@ -666,7 +861,35 @@ window.__ModuleLoader__.load({
       quality: 0.9,
     }
 
-    const state = { t: (key) => key }
+    /**
+     * The translate seat the components read. `language` is the editor's own
+     * choice, applied before anything renders; `host` is the DSH seat, used
+     * while the choice is `auto`.
+     */
+    const state = { language: 'auto', host: (key) => key, t: (key) => translate(key) }
+
+    /**
+     * Translate one key for the editor's own language choice.
+     * @param {string} key - dictionary key.
+     * @returns {string} the text, or the key when no dictionary carries it.
+     */
+    function translate(key) {
+      const dictionaries = DICTIONARIES[state.language]
+      if (dictionaries === undefined) return state.host(key)
+      for (const dictionary of dictionaries) {
+        const text = dictionary[key]
+        if (text !== undefined) return text
+      }
+      return key
+    }
+
+    /**
+     * @param {unknown} value - a stored language choice.
+     * @returns {string} that choice when the editor offers it, otherwise `auto`.
+     */
+    function languageOf(value) {
+      return LANGUAGES.some((language) => language.value === value) ? value : 'auto'
+    }
 
     /** @returns the persisted defaults merged over the built-in ones. */
     function loadDefaults() {
@@ -689,6 +912,10 @@ window.__ModuleLoader__.load({
         // A full or disabled storage keeps the in-memory defaults.
       }
     }
+
+    // The composer trigger translates before any dialog mounts, so the stored
+    // language is applied once here rather than when the settings sheet opens.
+    state.language = languageOf(loadDefaults().language)
 
     /** Measuring context shared by every layout pass. */
     const measureCanvas = document.createElement('canvas')
@@ -1930,6 +2157,14 @@ window.__ModuleLoader__.load({
         h('div', { className: 'dim-sheet-body' },
           h('p', { className: 'dim-sheet-hint' }, t('settings.hint')),
           h('div', { className: 'dim-sheet-grid' },
+            h('div', { className: 'dim-sheet-language' },
+              h(Field, { label: t('language.label') }, h(Select, {
+                value: languageOf(defaults.language),
+                onChange: (value) => onChange('language', value),
+                options: LANGUAGES.map((language) => ({ value: language.value, label: language.label ?? t(language.key) })),
+              })),
+              h('p', { className: 'dim-sheet-language-hint' }, t('language.hint')),
+            ),
             numberField('maxWidth', `${t('settings.maxWidth')} (px)`, HARD_MAX_SIDE),
             numberField('maxHeight', `${t('settings.maxHeight')} (px)`, HARD_MAX_SIDE),
             numberField('maxArea', `${t('settings.maxArea')} (px²)`, HARD_MAX_SIDE * HARD_MAX_SIDE),
@@ -2117,6 +2352,9 @@ window.__ModuleLoader__.load({
       }, [clearFreeBoxes])
 
       const updateDefault = useCallback((key, value) => {
+        // The sheet has to read in the language it just picked, so the choice
+        // reaches the translate seat before the re-render does.
+        if (key === 'language') state.language = languageOf(value)
         setDefaults((prev) => {
           const next = { ...prev, [key]: value }
           saveDefaults(next)
@@ -2137,6 +2375,7 @@ window.__ModuleLoader__.load({
 
       const resetDefaults = useCallback(() => {
         const next = { ...BUILTIN }
+        state.language = languageOf(next.language)
         saveDefaults(next)
         setDefaults(next)
         setOpts(next)
@@ -3109,8 +3348,15 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
-        state.t = ctx.locale.bind(NS)
-        ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-image-merge: dictionaries')
+        state.host = ctx.locale.bind(NS)
+        // A language pack may already own this id (another bundle shipping
+        // Traditional text); an occupied catalog keeps its own definition.
+        ctx.effect(() => {
+          const owned = ctx.locale.getLocale().locales
+            .some((entry) => entry.id.toLowerCase() === TRADITIONAL.id.toLowerCase())
+          return owned ? () => {} : ctx.locale.addLanguage(TRADITIONAL)
+        }, 'dsh-image-merge: Traditional Chinese language')
+        ctx.effect(() => ctx.locale.register(NS, { zh, [TRADITIONAL.id]: zhHant, en }), 'dsh-image-merge: dictionaries')
         ctx.slots.inject('conversation.input.left', () =>
           ctx.slots.register(
             {
