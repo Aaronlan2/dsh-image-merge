@@ -1,0 +1,5 @@
+# Image merge control above the composer.
+# The Host half is an empty marker; the Client half owns the whole feature.
+- insert:
+    - id: dsh-image-merge
+      name: dsh-image-merge

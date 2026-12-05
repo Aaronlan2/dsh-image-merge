@@ -1,0 +1,51 @@
+{
+  "name": "dsh-image-merge",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Arrange, caption, replace, and merge images in a DSH-themed collage editor, then download, copy, or insert the result into the composer.",
+  "license": "MIT",
+  "author": "Aaron Lan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aaronlan2/dsh-image-merge.git"
+  },
+  "homepage": "https://github.com/Aaronlan2/dsh-image-merge#readme",
+  "bugs": {
+    "url": "https://github.com/Aaronlan2/dsh-image-merge/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "image",
+    "collage",
+    "composer"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
