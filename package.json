@@ -1,6 +1,6 @@
 {
   "name": "dsh-image-merge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Arrange, caption, replace, and merge images in a DSH-themed collage editor, then download, copy, or insert the result into the composer.",
   "license": "MIT",
