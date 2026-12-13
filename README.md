@@ -59,8 +59,12 @@ dsh plugin --profile desktop add E:\Projects\dsh-image-merge
 - **自由编辑** — 画布右上角的浮动按钮把自动排列变成自由摆放：拖图片改位置，拖四角的圆圈改大小，
   在图上滚动滚轮缩放。缩放大小时按住 `Shift` 可锁定比例；点 **重置摆放** 或换一种排列方式会丢掉所有画框、
   回到自动排列。导出结果与画框一致。
+- **裁剪与标注** — 画布右上角的 **裁剪** 打开这张图的取景框，拖边框移动、拖八个控制点改范围，
+  **恢复原图范围** 退回整张图。**图片标注** 在同一张图上画：画笔、方框、圆圈、箭头、线条，
+  以及马赛克和模糊。颜色和线宽可选，可以逐笔撤销；**取消** 放弃这一次的全部改动，**应用** 保留。
+  裁剪和标注都跟随这张图导出，替换图片时一起重置。
 - **排序与替换** — 把缩略图拖到另一张上即可换位，也可以用上/下按钮。缩略图上的小替换按钮替换这张图，
-  同时保留它的标注和列表位置，缩放与裁剪会重置。
+  同时保留它的标注和列表位置，缩放、裁剪与标注会重置。
 - **编辑器布局** — 图片、预览和分组选项各占一栏；布局、文字和导出设置分成页签，每组选项共用一个
   带滑动白色浮块的分段控件。窗口变窄时改为上下堆叠，导出操作始终在底栏。
 - **选项列表** — 超过三个选项的选择（字体、字重、格式）打开的是主题化卡片，而不是操作系统的 `select`
@@ -116,39 +120,3 @@ dsh plugin --profile desktop add E:\Projects\dsh-image-merge
 ## 配置
 
 Host 侧没有配置项。所有选项都在编辑器里、按会话生效，只有默认值会被持久化。
-
-## 发布
-
-`package.json` 里的版本就是发布版本，`v<version>` 标签是发布触发器。推送标签会运行
-[发布工作流](.github/workflows/release.yml)：先确认标签与 `package.json` 一致，然后打包、校验，
-再把产物附到 GitHub Release 上。
-
-```sh
-npm run version:bump -- patch   # 或者 minor、major，或一个具体版本号
-git add package.json && git commit -m "Release 1.0.1"
-git tag v1.0.1 && git push origin main --follow-tags
-```
-
-发布件带三个文件：
-
-| 文件 | 用途 |
-|---|---|
-| `dsh-image-merge.tgz` | 文件名不带版本号的归档，`releases/latest/download/` 靠它解析。 |
-| `dsh-image-merge-<version>.tgz` | 同样的字节，用带版本的文件名留档。 |
-| `SHA256SUMS` | `dsh-image-merge.tgz` 的摘要。 |
-
-打标签前先在本地跑同样的检查：
-
-```sh
-npm run preflight      # 标签与版本一致、补丁可安装、打包文件清单
-npm run pack           # 写出 dist/dsh-image-merge.tgz 和 dist/SHA256SUMS
-npm run verify:release -- dist/dsh-image-merge.tgz <version>
-```
-
-### 市场上架
-
-社区市场从这个仓库读两样东西：`dsh-plugin` topic，以及 `package.json` 里的 `dsh.bundle.patch` 声明。
-精选列表是一个单文件的 PR，提交到
-[`awesome-dsh-plugin/awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)；
-要提交的条目留在 [`release/awesome-dsh-plugin.yml`](release/awesome-dsh-plugin.yml)，复制过去成为
-`data/plugins/Aaronlan2__dsh-image-merge.yml`。插件行为变了就重新核对它，因为市场会用代码校验描述。

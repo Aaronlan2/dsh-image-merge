@@ -61,8 +61,12 @@ dsh plugin --profile desktop add E:\Projects\dsh-image-merge
 - **自由編輯** — 畫布右上角的浮動按鈕把自動排列變成自由擺放：拖曳圖片改位置，拖曳四角的圓圈改大小，
   在圖上滾動滾輪縮放。調整大小時按住 `Shift` 可鎖定比例；點 **重設擺放** 或換一種排列方式會丟掉
   所有畫框、回到自動排列。匯出結果與畫框一致。
+- **裁剪與標註** — 畫布右上角的 **裁剪** 打開這張圖的取景框，拖邊框移動、拖八個控制點改範圍，
+  **恢復原圖範圍** 退回整張圖。**圖片標註** 在同一張圖上畫：畫筆、方框、圓圈、箭頭、線條，
+  以及馬賽克和模糊。顏色和線寬可選，可以逐筆復原；**取消** 放棄這一次的全部改動，**套用** 保留。
+  裁剪和標註都跟著這張圖匯出，替換圖片時一起重設。
 - **排序與替換** — 把縮圖拖到另一張上即可換位，也可以用上/下按鈕。縮圖上的小替換按鈕替換這張圖，
-  同時保留它的標註和清單位置，縮放與裁切會重設。
+  同時保留它的標註和清單位置，縮放、裁切與標註會重設。
 - **編輯器版面** — 圖片、預覽和分組選項各佔一欄；版面、文字和匯出設定分成頁籤，每組選項共用一個
   帶滑動白色浮塊的分段控制項。視窗變窄時改為上下堆疊，匯出操作始終在底欄。
 - **選項清單** — 超過三個選項的選擇（字型、字重、格式）打開的是主題化卡片，而不是作業系統的 `select`
@@ -118,40 +122,3 @@ dsh plugin --profile desktop add E:\Projects\dsh-image-merge
 ## 設定
 
 Host 側沒有設定項。所有選項都在編輯器裡、只在目前工作階段生效，只有預設值會被持久化。
-
-## 發佈
-
-`package.json` 裡的版本就是發佈版本，`v<version>` 標籤是發佈觸發器。推送標籤會執行
-[發佈工作流](.github/workflows/release.yml)：先確認標籤與 `package.json` 一致，然後封裝、驗證，
-再把產物附到 GitHub Release 上。
-
-```sh
-npm run version:bump -- patch   # 或者 minor、major，或一個具體版本號
-git add package.json && git commit -m "Release 1.0.1"
-git tag v1.0.1 && git push origin main --follow-tags
-```
-
-發佈件帶三個檔案：
-
-| 檔案 | 用途 |
-|---|---|
-| `dsh-image-merge.tgz` | 檔名不帶版本號的封存檔，`releases/latest/download/` 靠它解析。 |
-| `dsh-image-merge-<version>.tgz` | 同樣的位元組，用帶版本的檔名留存。 |
-| `SHA256SUMS` | `dsh-image-merge.tgz` 的摘要。 |
-
-打標籤前先在本機跑同樣的檢查：
-
-```sh
-npm run preflight      # 標籤與版本一致、補丁可安裝、封裝檔案清單
-npm run pack           # 寫出 dist/dsh-image-merge.tgz 和 dist/SHA256SUMS
-npm run verify:release -- dist/dsh-image-merge.tgz <version>
-```
-
-### 市場上架
-
-社群市場從這個倉庫讀兩樣東西：`dsh-plugin` topic，以及 `package.json` 裡的 `dsh.bundle.patch` 宣告。
-精選清單是一個單檔的 PR，提交到
-[`awesome-dsh-plugin/awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)；
-要提交的條目留在 [`release/awesome-dsh-plugin.yml`](release/awesome-dsh-plugin.yml)，複製過去成為
-`data/plugins/Aaronlan2__dsh-image-merge.yml`。外掛行為變了就跟著重新核對它，因為市場會用程式碼
-驗證描述。

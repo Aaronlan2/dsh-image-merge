@@ -88,6 +88,8 @@ window.__ModuleLoader__.load({
     const TRADITIONAL = { id: 'zh-Hant', label: '繁體中文', fallback: 'zh' }
 
     const zh = {
+      'crop.enter': '裁剪', 'crop.reset': '恢复原图范围', 'crop.apply': '完成裁剪', 'crop.cancel': '取消', 'crop.hint': '拖动边框或控制点调整裁剪区域',
+      'edit.annotate': '图片标注', 'edit.move': '移动预览', 'edit.mosaic': '马赛克', 'edit.blur': '模糊', 'edit.pen': '画笔', 'edit.rect': '方框', 'edit.ellipse': '圆圈', 'edit.arrow': '箭头', 'edit.line': '线条', 'edit.color': '颜色', 'edit.width': '线宽', 'edit.undo': '撤销', 'edit.cancel': '取消', 'edit.apply': '应用',
       'trigger.label': '拼图',
       'trigger.title': '拼图：上传、粘贴或拖放多张图片，拼成一张',
       'dialog.title': '拼图',
@@ -98,7 +100,7 @@ window.__ModuleLoader__.load({
       'dropzone.hint': '支持直接粘贴图片',
       'list.empty': '还没有图片',
       'list.clear': '清空所有图片',
-      'list.captionPlaceholder': '添加图片标注…',
+      'list.captionPlaceholder': '添加文本标注…',
       'list.up': '上移',
       'list.down': '下移',
       'list.remove': '移除',
@@ -169,7 +171,7 @@ window.__ModuleLoader__.load({
       "list.title": "图片",
       "list.add": "添加图片",
       "list.replace": "替换图片",
-      "list.captionLabel": "图片标注",
+      "list.captionLabel": "文本标注",
       "list.emptyHint": "添加多张图片，开始制作拼图",
       "preview.title": "预览",
       "preview.emptyHint": "添加图片后即可调整布局、添加标注，并导出为一张图片。",
@@ -182,7 +184,7 @@ window.__ModuleLoader__.load({
       "section.spacing": "间距与圆角",
       "section.canvas": "画布",
       "section.title": "拼图标题",
-      "section.captions": "图片标注",
+      "section.captions": "文本标注",
       "section.file": "文件设置",
       "section.dimensions": "输出尺寸",
       "section.limits": "尺寸限制",
@@ -233,7 +235,7 @@ window.__ModuleLoader__.load({
       "guide.add": "添加图片：点击左侧区域选择文件，或把图片拖进来，也可以直接按 Ctrl+V 粘贴。",
       "guide.reorder": "调整顺序：把缩略图拖到目标位置即可换序，也可以用缩略图上的上下箭头；自由编辑时框重叠，排在后面的图片盖在上面。",
       "guide.adjust": "单图微调：选中图片后拖右侧「缩放」滑块，或直接在预览里拖动这张图片。",
-      "guide.replace": "替换图片：点缩略图右下角的替换按钮，标注和排序都会保留。",
+      "guide.edit": "裁剪与标注：选中图片后点画布右上角「裁剪」调取景范围，或点「图片标注」用画笔、方框、圆圈、箭头、线条、马赛克和模糊在这张图上画；两者都跟着图片导出。",
       "guide.free": "自由编辑：点预览右上角「自由编辑」，即可拖动图片改位置、拖四角圆圈改大小、滚轮缩放；「重置摆放」或改动排列方式会回到自动排列。",
       "guide.text": "文字：在「文字」页签里设置标题与标注的字号、字体、字重和对齐方式。",
       "guide.export": "导出：底部可以下载、复制到剪贴板或插入输入框，输出上限在左下角「默认设置」里调整。",
@@ -243,6 +245,8 @@ window.__ModuleLoader__.load({
     }
 
     const zhHant = {
+      'crop.enter': '裁剪', 'crop.reset': '恢復原圖範圍', 'crop.apply': '完成裁剪', 'crop.cancel': '取消', 'crop.hint': '拖曳邊框或控制點調整裁剪區域',
+      'edit.annotate': '圖片標註', 'edit.move': '移動預覽', 'edit.mosaic': '馬賽克', 'edit.blur': '模糊', 'edit.pen': '畫筆', 'edit.rect': '方框', 'edit.ellipse': '圓圈', 'edit.arrow': '箭頭', 'edit.line': '線條', 'edit.color': '顏色', 'edit.width': '線寬', 'edit.undo': '復原', 'edit.cancel': '取消', 'edit.apply': '套用',
       'trigger.label': '拼圖',
       'trigger.title': '拼圖：上傳、貼上或拖放多張圖片，拼成一張',
       'dialog.title': '拼圖',
@@ -253,7 +257,7 @@ window.__ModuleLoader__.load({
       'dropzone.hint': '支援直接貼上圖片',
       'list.empty': '尚無圖片',
       'list.clear': '清除所有圖片',
-      'list.captionPlaceholder': '新增圖片標註…',
+      'list.captionPlaceholder': '新增文字標註…',
       'list.up': '上移',
       'list.down': '下移',
       'list.remove': '移除',
@@ -324,7 +328,7 @@ window.__ModuleLoader__.load({
       'list.title': '圖片',
       'list.add': '新增圖片',
       'list.replace': '替換圖片',
-      'list.captionLabel': '圖片標註',
+      'list.captionLabel': '文字標註',
       'list.emptyHint': '新增多張圖片，開始製作拼圖',
       'preview.title': '預覽',
       'preview.emptyHint': '新增圖片後即可調整版面、加入標註，並匯出成一張圖片。',
@@ -337,7 +341,7 @@ window.__ModuleLoader__.load({
       'section.spacing': '間距與圓角',
       'section.canvas': '畫布',
       'section.title': '拼圖標題',
-      'section.captions': '圖片標註',
+      'section.captions': '文字標註',
       'section.file': '檔案設定',
       'section.dimensions': '輸出尺寸',
       'section.limits': '尺寸限制',
@@ -388,7 +392,7 @@ window.__ModuleLoader__.load({
       'guide.add': '新增圖片：點選左側區域選擇檔案，或把圖片拖進來，也可以直接按 Ctrl+V 貼上。',
       'guide.reorder': '調整順序：把縮圖拖到目標位置即可換序，也可以用縮圖上的上下箭頭；自由編輯時畫框重疊，排在後面的圖片會蓋在上面。',
       'guide.adjust': '單張微調：選取圖片後拖曳右側「縮放」滑桿，或直接在預覽裡拖曳這張圖片。',
-      'guide.replace': '替換圖片：點選縮圖右下角的替換按鈕，標註和排序都會保留。',
+      'guide.edit': '裁剪與標註：選取圖片後點畫布右上角「裁剪」調取景範圍，或點「圖片標註」用畫筆、方框、圓圈、箭頭、線條、馬賽克和模糊在這張圖上畫；兩者都跟著圖片匯出。',
       'guide.free': '自由編輯：點選預覽右上角「自由編輯」，即可拖曳圖片改位置、拖曳四角圓圈改大小、滾輪縮放；「重設擺放」或變更排列方式會回到自動排列。',
       'guide.text': '文字：在「文字」分頁裡設定標題與標註的字級、字型、字重和對齊方式。',
       'guide.export': '匯出：底部可以下載、複製到剪貼簿或插入輸入框，輸出上限在左下角「預設設定」裡調整。',
@@ -398,6 +402,8 @@ window.__ModuleLoader__.load({
     }
 
     const en = {
+      'crop.enter': 'Crop', 'crop.reset': 'Reset crop', 'crop.apply': 'Apply crop', 'crop.cancel': 'Cancel', 'crop.hint': 'Drag the frame or handles to adjust the crop',
+      'edit.annotate': 'Annotate image', 'edit.move': 'Move preview', 'edit.mosaic': 'Pixelate', 'edit.blur': 'Blur', 'edit.pen': 'Pen', 'edit.rect': 'Rectangle', 'edit.ellipse': 'Ellipse', 'edit.arrow': 'Arrow', 'edit.line': 'Line', 'edit.color': 'Color', 'edit.width': 'Stroke width', 'edit.undo': 'Undo', 'edit.cancel': 'Cancel', 'edit.apply': 'Apply',
       'trigger.label': 'Collage',
       'trigger.title': 'Collage: upload, paste, or drop several pictures into one',
       'dialog.title': 'Collage',
@@ -479,7 +485,7 @@ window.__ModuleLoader__.load({
       "list.title": "Images",
       "list.add": "Add images",
       "list.replace": "Replace image",
-      "list.captionLabel": "Image caption",
+      "list.captionLabel": "Text caption",
       "list.emptyHint": "Add a few images to start your collage",
       "preview.title": "Preview",
       "preview.emptyHint": "Add images to arrange them, write captions, and export a single picture.",
@@ -492,7 +498,7 @@ window.__ModuleLoader__.load({
       "section.spacing": "Spacing and corners",
       "section.canvas": "Canvas",
       "section.title": "Collage title",
-      "section.captions": "Image captions",
+      "section.captions": "Text captions",
       "section.file": "File settings",
       "section.dimensions": "Output size",
       "section.limits": "Size limits",
@@ -543,7 +549,7 @@ window.__ModuleLoader__.load({
       "guide.add": "Add images: click the left panel to choose files, drop images onto the dialog, or press Ctrl+V to paste.",
       "guide.reorder": "Reorder: drag a thumbnail onto another position, or use the up and down arrows on it. When free-edit frames overlap, the image further down the list covers the ones above it.",
       "guide.adjust": "Tune one image: select it and drag the Zoom slider, or drag that image inside the preview.",
-      "guide.replace": "Replace an image: use the swap button at the bottom right of its thumbnail; the caption and the order are kept.",
+      "guide.edit": "Crop and annotate: with an image selected, Crop at the top right of the canvas sets its framing, and Annotate image draws on it with a pen, rectangle, ellipse, arrow, line, pixelate, or blur brush. Both follow the image into the export.",
       "guide.free": "Free edit: use the button at the top right of the preview to drag images, resize one by a corner circle, and zoom it with the wheel. Reset placement, or any change to the arrangement, returns to the automatic layout.",
       "guide.text": "Text: the Text tab sets the size, family, weight, and alignment of the title and the captions.",
       "guide.export": "Export: download, copy, or insert into the composer from the footer; output limits live in Default settings at the bottom left.",
@@ -587,6 +593,16 @@ window.__ModuleLoader__.load({
 .dim-dialog button{touch-action:manipulation}
 .dim-trigger:focus-visible,.dim-dialog :is(button,[role="button"],[role="slider"],summary):focus-visible{outline:2px solid var(--dim-focus,var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary)));outline-offset:2px}
 .dim-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;min-height:66px}
+.dim-crop-overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--dsw-alias-bg-layer-2);touch-action:none;cursor:default}
+.dim-crop-image{display:block;max-width:calc(100% - 40px);max-height:calc(100% - 40px);object-fit:contain;pointer-events:none;user-select:none}
+.dim-crop-bounds{position:absolute;overflow:hidden;touch-action:none}
+.dim-crop-frame{position:absolute;border:1px solid white;box-shadow:0 0 0 9999px rgba(0,0,0,.58);cursor:move;touch-action:none}
+.dim-crop-handle{position:absolute;width:16px;height:16px;transform:translate(-50%,-50%);background:transparent;touch-action:none}
+.dim-crop-handle:after{content:'';position:absolute;inset:3px;border:2px solid white;filter:drop-shadow(0 0 1px #222)}
+.dim-crop-handle-nw{left:0;top:0;cursor:nwse-resize}.dim-crop-handle-ne{left:100%;top:0;cursor:nesw-resize}.dim-crop-handle-sw{left:0;top:100%;cursor:nesw-resize}.dim-crop-handle-se{left:100%;top:100%;cursor:nwse-resize}
+.dim-crop-handle-n{left:50%;top:0;cursor:ns-resize}.dim-crop-handle-s{left:50%;top:100%;cursor:ns-resize}.dim-crop-handle-w{left:0;top:50%;cursor:ew-resize}.dim-crop-handle-e{left:100%;top:50%;cursor:ew-resize}
+.dim-crop-actions{position:absolute;top:10px;right:10px;z-index:4;display:flex;gap:6px}
+.dim-crop-tip{position:absolute;left:10px;bottom:10px;z-index:4;padding:5px 9px;border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);font-size:11px}
 .dim-header-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;color:var(--dsw-alias-label-primary)}
 .dim-title{margin:0;font-size:16px;font-weight:600;line-height:24px;letter-spacing:.01em}
 .dim-limit{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px}
@@ -650,6 +666,8 @@ window.__ModuleLoader__.load({
 .dim-dimensions{white-space:nowrap;font-variant-numeric:tabular-nums}
 .dim-preview-hint{font-size:10px;text-align:right}
 .dim-preview.dim-free{cursor:default}
+.dim-annotate-layer{position:absolute;inset:0;z-index:3;touch-action:none;cursor:crosshair}.dim-annotate-bar{position:absolute;left:10px;bottom:10px;right:10px;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;border-radius:8px;background:var(--dsw-alias-bg-layer-1);box-shadow:var(--dsw-elevation-panel)}
+.dim-annotate-field{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:var(--dsw-alias-label-secondary)}.dim-annotate-width{width:64px;height:28px;box-sizing:border-box;padding:0 5px 0 8px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;outline:none}.dim-annotate-width:focus{border-color:var(--dsw-alias-label-secondary)}
 .dim-free-actions{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:6px}
 .dim-free-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-bg-layer-1) 88%,transparent);color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;line-height:1;cursor:pointer;box-shadow:var(--dsw-elevation-panel)}
 .dim-free-btn:hover{color:var(--dsw-alias-label-primary)}
@@ -1315,6 +1333,15 @@ window.__ModuleLoader__.load({
      * @param {{x: number, y: number, width: number, height: number}} frame - layout frame.
      * @param {number} radius - corner radius.
      */
+    function cropPixels(bitmap, crop) {
+      const width = bitmapWidth(bitmap), height = bitmapHeight(bitmap)
+      const area = crop || { left: 0, top: 0, right: 1, bottom: 1 }
+      const x = Math.floor(area.left * width), y = Math.floor(area.top * height)
+      const right = Math.min(width, Math.ceil(area.right * width))
+      const bottom = Math.min(height, Math.ceil(area.bottom * height))
+      return { x, y, width: Math.max(1, right - x), height: Math.max(1, bottom - y) }
+    }
+
     function drawCover(ctx, item, frame, radius) {
       const bitmap = item.bitmap
       if (!bitmap) return
@@ -1330,7 +1357,17 @@ window.__ModuleLoader__.load({
       roundRectPath(ctx, frame.x, frame.y, frame.width, frame.height, radius)
       ctx.clip()
       try {
-        ctx.drawImage(bitmap, dx, dy, drawWidth, drawHeight)
+        const source = cropPixels(bitmap, item.crop)
+        ctx.drawImage(bitmap, source.x, source.y, source.width, source.height, dx, dy, drawWidth, drawHeight)
+        if (item.annotations?.length) {
+          ctx.save(); ctx.beginPath(); ctx.rect(dx, dy, drawWidth, drawHeight); ctx.clip()
+          ctx.translate(dx, dy); ctx.scale(drawWidth / source.width, drawHeight / source.height); ctx.translate(-source.x, -source.y)
+          for (const mark of item.annotations) {
+            if (mark.tool === 'mosaic' || mark.tool === 'blur') drawObscuredAnnotation(ctx, bitmap, mark)
+            else drawAnnotation(ctx, mark)
+          }
+          ctx.restore()
+        }
       } catch {
         // A bitmap that failed to decode leaves the background in place.
       }
@@ -1550,6 +1587,8 @@ window.__ModuleLoader__.load({
         chevronDown: 'm6 9.5 6 6 6-6',
         eyedropper: 'M3.6 20.4l.9-3.9 9.4-9.4 2.9 2.9-9.4 9.4zM16.3 4.9l1.2-1.2a2.4 2.4 0 0 1 3.4 3.4l-1.2 1.2',
         free: 'M4 4h6M4 4v6M20 4h-6M20 4v6M4 20h6M4 20v-6M20 20h-6M20 20v-6',
+        crop: 'M6 2v16h16M2 6h16v16',
+        pen: 'M4 20l1-4.5L16 4.5a2.1 2.1 0 0 1 3 3L8 18.5zM14 6.5l3 3',
       }
       return h('svg', { viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
         h('path', { d: paths[name] || paths.image }),
@@ -2190,7 +2229,7 @@ window.__ModuleLoader__.load({
     /** @param {{onClose: Function, closing: boolean}} props - close handler and whether it is leaving. @returns {React.ReactElement} the usage guide. */
     function GuideSheet({ onClose, closing }) {
       const t = state.t
-      const steps = ['guide.add', 'guide.reorder', 'guide.adjust', 'guide.replace', 'guide.free', 'guide.text', 'guide.export']
+      const steps = ['guide.add', 'guide.reorder', 'guide.adjust', 'guide.edit', 'guide.replace', 'guide.free', 'guide.text', 'guide.export']
       return h('section', { className: `dim-sheet dim-sheet-guide${closing ? ' dim-closing' : ''}`, role: 'region', 'aria-label': t('guide.title') },
         h('div', { className: 'dim-sheet-head' }, h(Glyph, { name: 'help', size: 18 }), h('h3', { className: 'dim-sheet-title' }, t('guide.title')), h(IconButton, { icon: 'close', label: t('guide.close'), onClick: onClose })),
         h('div', { className: 'dim-sheet-body' },
@@ -2225,16 +2264,212 @@ window.__ModuleLoader__.load({
       )
     }
 
-    /**
-     * The collage editor.
-     * @param {{onClose: () => void, attachmentCount: number, closing: boolean}} props - dialog props.
-     * @returns {React.ReactElement} the dialog.
-     */
+    function drawObscuredAnnotation(ctx, bitmap, mark) {
+      if (!mark.points.length) return
+      const radius = Math.max(1, mark.width) / 2 + 2
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+      for (const point of mark.points) {
+        minX = Math.min(minX, point.x); minY = Math.min(minY, point.y)
+        maxX = Math.max(maxX, point.x); maxY = Math.max(maxY, point.y)
+      }
+      const x = Math.max(0, Math.floor(minX - radius)), y = Math.max(0, Math.floor(minY - radius))
+      const right = Math.min(bitmapWidth(bitmap), Math.ceil(maxX + radius)), bottom = Math.min(bitmapHeight(bitmap), Math.ceil(maxY + radius))
+      const width = right - x, height = bottom - y
+      if (width <= 0 || height <= 0) return
+      const factor = Math.min(1, 2048 / Math.max(width, height))
+      const layer = document.createElement('canvas')
+      layer.width = Math.max(1, Math.ceil(width * factor)); layer.height = Math.max(1, Math.ceil(height * factor))
+      const target = layer.getContext('2d')
+      if (!target) return
+      if (mark.tool === 'mosaic') {
+        const pixels = document.createElement('canvas')
+        const size = Math.max(8, mark.width / 3)
+        pixels.width = Math.max(1, Math.ceil(width / size)); pixels.height = Math.max(1, Math.ceil(height / size))
+        const small = pixels.getContext('2d')
+        if (!small) return
+        small.drawImage(bitmap, x, y, width, height, 0, 0, pixels.width, pixels.height)
+        target.imageSmoothingEnabled = false
+        target.drawImage(pixels, 0, 0, layer.width, layer.height)
+      } else {
+        target.filter = `blur(${Math.max(2, mark.width / 5) * factor}px)`
+        target.drawImage(bitmap, x, y, width, height, 0, 0, layer.width, layer.height)
+        target.filter = 'none'
+      }
+      const mask = document.createElement('canvas')
+      mask.width = layer.width; mask.height = layer.height
+      const brush = mask.getContext('2d')
+      if (!brush) return
+      brush.strokeStyle = '#000'; brush.lineCap = 'round'; brush.lineJoin = 'round'
+      brush.lineWidth = Math.max(1, mark.width) * factor
+      brush.beginPath()
+      const first = mark.points[0]
+      brush.moveTo((first.x - x) * factor, (first.y - y) * factor)
+      if (mark.points.length === 1) brush.lineTo((first.x - x) * factor + 0.01, (first.y - y) * factor)
+      else for (const point of mark.points.slice(1)) brush.lineTo((point.x - x) * factor, (point.y - y) * factor)
+      brush.stroke()
+      target.globalCompositeOperation = 'destination-in'
+      target.drawImage(mask, 0, 0)
+      ctx.drawImage(layer, x, y, width, height)
+    }
+
+    function drawAnnotation(ctx, mark) {
+      const points = mark.points
+      const a = points[0], b = points[points.length - 1]
+      if (!a || !b) return
+      ctx.save()
+      ctx.strokeStyle = mark.color
+      ctx.fillStyle = mark.color
+      ctx.lineWidth = mark.width
+      ctx.lineCap = 'round'
+      ctx.lineJoin = 'round'
+      ctx.beginPath()
+      if (mark.tool === 'pen') {
+        ctx.moveTo(a.x, a.y)
+        if (points.length === 1) ctx.lineTo(a.x + 0.01, a.y)
+        else for (const point of points.slice(1)) ctx.lineTo(point.x, point.y)
+      } else if (mark.tool === 'rect') {
+        ctx.rect(a.x, a.y, b.x - a.x, b.y - a.y)
+      } else if (mark.tool === 'ellipse') {
+        ctx.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2, Math.abs(b.x - a.x) / 2, Math.abs(b.y - a.y) / 2, 0, 0, Math.PI * 2)
+      } else {
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y)
+      }
+      ctx.stroke()
+      if (mark.tool === 'arrow') {
+        const angle = Math.atan2(b.y - a.y, b.x - a.x)
+        const size = Math.max(mark.width * 4, 12)
+        ctx.beginPath(); ctx.moveTo(b.x, b.y)
+        ctx.lineTo(b.x - size * Math.cos(angle - Math.PI / 6), b.y - size * Math.sin(angle - Math.PI / 6))
+        ctx.lineTo(b.x - size * Math.cos(angle + Math.PI / 6), b.y - size * Math.sin(angle + Math.PI / 6))
+        ctx.closePath(); ctx.fill()
+      }
+      ctx.restore()
+    }
+
+    function AnnotationOverlay({ item, frame, view, rasterScale, onChange, onCancel, onApply }) {
+      const t = state.t
+      const [tool, setTool] = useState('pen'), [color, setColor] = useState('#ff2020')
+      const [width, setWidth] = useState(() => Math.max(2, Math.round(bitmapWidth(item.bitmap) / 180)))
+      const [marks, setMarks] = useState(() => item.annotations || [])
+      const original = useRef(item.annotations || []), gesture = useRef(null), rootRef = useRef(null)
+      const source = cropPixels(item.bitmap, item.crop)
+      const imageScale = Math.max(frame.width / item.width, frame.height / item.height) * clamp(Number(item.zoom) || 1, 0.2, 6)
+      const dw = item.width * imageScale, dh = item.height * imageScale
+      const dx = frame.x + (frame.width - dw) / 2 - Math.max(0, dw - frame.width) / 2 * clamp(Number(item.offsetX) || 0, -1, 1)
+      const dy = frame.y + (frame.height - dh) / 2 - Math.max(0, dh - frame.height) / 2 * clamp(Number(item.offsetY) || 0, -1, 1)
+      const point = (event, hit = false) => {
+        const rect = rootRef.current.parentElement.getBoundingClientRect(), scale = rasterScale * view.zoom
+        if (!scale) return null
+        const x = (event.clientX - rect.left - view.x) / scale, y = (event.clientY - rect.top - view.y) / scale
+        if (hit && (x < frame.x || x > frame.x + frame.width || y < frame.y || y > frame.y + frame.height || x < dx || x > dx + dw || y < dy || y > dy + dh)) return null
+        return { x: source.x + clamp((x - dx) / dw, 0, 1) * source.width, y: source.y + clamp((y - dy) / dh, 0, 1) * source.height }
+      }
+      const down = (event) => {
+        if (event.button !== 0) return
+        const pos = point(event, true)
+        if (!pos) return
+        event.preventDefault(); event.stopPropagation(); event.currentTarget.setPointerCapture(event.pointerId)
+        gesture.current = { tool, color, width: Number(width) || 1, points: [pos] }
+      }
+      const move = (event) => {
+        if (!gesture.current) return
+        event.stopPropagation()
+        const current = gesture.current, pos = point(event)
+        if (!pos) return
+        const next = { ...current, points: current.tool === 'pen' || current.tool === 'mosaic' || current.tool === 'blur' ? [...current.points, pos] : [current.points[0], pos] }
+        gesture.current = next; onChange([...marks, next])
+      }
+      const end = (event, cancel = false) => {
+        const current = gesture.current
+        if (!current) return
+        event.stopPropagation(); gesture.current = null
+        if (cancel) { onChange(marks); return }
+        const pos = point(event) || current.points[current.points.length - 1]
+        const next = { ...current, points: current.tool === 'pen' || current.tool === 'mosaic' || current.tool === 'blur' ? [...current.points, pos] : [current.points[0], pos] }
+        const updated = [...marks, next]; setMarks(updated); onChange(updated)
+      }
+      return h(React.Fragment, null,
+        h('div', { ref: rootRef, className: 'dim-annotate-layer', style: tool === 'move' ? { pointerEvents: 'none' } : undefined, onPointerDown: down, onPointerMove: move, onPointerUp: end, onPointerCancel: (event) => end(event, true), onDoubleClick: (event) => event.stopPropagation() }),
+        h('div', { className: 'dim-annotate-bar', onPointerDown: (event) => event.stopPropagation() },
+          ['move', 'pen', 'rect', 'ellipse', 'arrow', 'line', 'mosaic', 'blur'].map((name) => h('button', { key: name, type: 'button', className: 'dim-free-btn', 'aria-pressed': tool === name, onClick: () => { setTool(name); if (name === 'mosaic' || name === 'blur') setWidth((value) => Math.max(32, value)) } }, t(`edit.${name}`))),
+          h('span', { className: 'dim-annotate-field' }, t('edit.color'), h(ColorControl, { value: color, onChange: setColor })),
+          h('label', { className: 'dim-annotate-field' }, t('edit.width'), h('input', { className: 'dim-annotate-width', type: 'number', min: 1, max: 200, value: width, onChange: (event) => setWidth(clamp(Number(event.target.value) || 1, 1, 200)) })),
+          h('button', { type: 'button', className: 'dim-free-btn', disabled: marks.length === 0, onClick: () => { const updated = marks.slice(0, -1); setMarks(updated); onChange(updated) } }, t('edit.undo')),
+          h('button', { type: 'button', className: 'dim-free-btn', onClick: () => { onChange(original.current); onCancel() } }, t('edit.cancel')),
+          h('button', { type: 'button', className: 'dim-free-btn', onClick: onApply }, t('edit.apply')),
+        ),
+      )
+    }
+
+    function CropOverlay({ item, onCancel, onApply, saving }) {
+      const t = state.t
+      const rootRef = useRef(null)
+      const imageRef = useRef(null)
+      const drag = useRef(null)
+      const [bounds, setBounds] = useState(null)
+      const [crop, setCrop] = useState(() => item.crop || { left: 0, top: 0, right: 1, bottom: 1 })
+      const measure = useCallback(() => {
+        const root = rootRef.current, image = imageRef.current
+        if (!root || !image) return
+        const outer = root.getBoundingClientRect(), rect = image.getBoundingClientRect()
+        if (rect.width && rect.height) setBounds({ left: rect.left - outer.left, top: rect.top - outer.top, width: rect.width, height: rect.height })
+      }, [])
+      useEffect(() => {
+        const observer = new ResizeObserver(measure)
+        if (rootRef.current) observer.observe(rootRef.current)
+        if (imageRef.current) observer.observe(imageRef.current)
+        measure()
+        return () => observer.disconnect()
+      }, [measure])
+      const start = (edge) => (event) => {
+        if (event.button !== 0 || !bounds || saving) return
+        event.preventDefault(); event.stopPropagation()
+        rootRef.current.setPointerCapture(event.pointerId)
+        drag.current = { edge, x: event.clientX, y: event.clientY, crop, pointer: event.pointerId }
+      }
+      const move = (event) => {
+        event.stopPropagation()
+        const active = drag.current
+        if (!active || active.pointer !== event.pointerId || !bounds) return
+        const dx = (event.clientX - active.x) / bounds.width, dy = (event.clientY - active.y) / bounds.height
+        const c = active.crop
+        if (active.edge === 'move') {
+          const x = clamp(dx, -c.left, 1 - c.right), y = clamp(dy, -c.top, 1 - c.bottom)
+          setCrop({ left: c.left + x, right: c.right + x, top: c.top + y, bottom: c.bottom + y })
+          return
+        }
+        const minX = Math.min(1, 2 / bitmapWidth(item.bitmap)), minY = Math.min(1, 2 / bitmapHeight(item.bitmap))
+        setCrop({
+          left: active.edge.includes('w') ? clamp(c.left + dx, 0, c.right - minX) : c.left,
+          right: active.edge.includes('e') ? clamp(c.right + dx, c.left + minX, 1) : c.right,
+          top: active.edge.includes('n') ? clamp(c.top + dy, 0, c.bottom - minY) : c.top,
+          bottom: active.edge.includes('s') ? clamp(c.bottom + dy, c.top + minY, 1) : c.bottom,
+        })
+      }
+      const end = (event) => { event.stopPropagation(); if (drag.current?.pointer === event.pointerId) drag.current = null }
+      return h('div', { ref: rootRef, className: 'dim-crop-overlay', onPointerDown: (event) => event.stopPropagation(), onPointerMove: move, onPointerUp: end, onPointerCancel: end, onDoubleClick: (event) => event.stopPropagation() },
+        h('img', { ref: imageRef, className: 'dim-crop-image', src: item.url, alt: item.name, draggable: false, onLoad: measure }),
+        bounds ? h('div', { className: 'dim-crop-bounds', style: { left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height } },
+          h('div', { className: 'dim-crop-frame', style: { left: `${crop.left * 100}%`, top: `${crop.top * 100}%`, width: `${(crop.right - crop.left) * 100}%`, height: `${(crop.bottom - crop.top) * 100}%` }, onPointerDown: start('move') },
+            ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map((edge) => h('span', { key: edge, className: `dim-crop-handle dim-crop-handle-${edge}`, onPointerDown: start(edge), role: 'presentation' })),
+          ),
+        ) : null,
+        h('div', { className: 'dim-crop-actions' },
+          h('button', { type: 'button', className: 'dim-free-btn', disabled: saving, onClick: () => setCrop({ left: 0, top: 0, right: 1, bottom: 1 }) }, t('crop.reset')),
+          h('button', { type: 'button', className: 'dim-free-btn', disabled: saving, onClick: onCancel }, t('crop.cancel')),
+          h('button', { type: 'button', className: 'dim-free-btn', disabled: saving || !bounds, onClick: () => onApply(crop) }, t('crop.apply')),
+        ),
+        h('div', { className: 'dim-crop-tip' }, t('crop.hint')),
+      )
+    }
+
     function MergeDialog({ onClose, attachmentCount, closing }) {
       const t = state.t
       const [defaults, setDefaults] = useState(loadDefaults)
       const [opts, setOpts] = useState(() => ({ ...loadDefaults() }))
       const [items, setItems] = useState([])
+      const [editingId, setEditingId] = useState(null)
+      const [cropId, setCropId] = useState(null)
       const [replacingIds, setReplacingIds] = useState(() => new Set())
       const [selected, setSelected] = useState(null)
       const [busy, setBusy] = useState(false)
@@ -2394,10 +2629,11 @@ window.__ModuleLoader__.load({
           const url = URL.createObjectURL(file)
           setItems((prev) => prev.map((item) => item.id === id ? {
             ...item, name: file.name || 'image', bitmap, url,
-            width: bitmapWidth(bitmap), height: bitmapHeight(bitmap), zoom: 1, offsetX: 0, offsetY: 0,
+            width: bitmapWidth(bitmap), height: bitmapHeight(bitmap), crop: null, annotations: [], zoom: 1, offsetX: 0, offsetY: 0,
           } : item))
           setSelected(id)
           setNotice({ kind: 'ok', text: t('ok.replaced') })
+          return true
         } catch {
           if (mountedRef.current && replacementVersionsRef.current.get(id) === version && itemsRef.current.some((item) => item.id === id)) {
             setNotice({ kind: 'error', text: `${t('error.decode')}${file.name || ''}` })
@@ -2464,6 +2700,32 @@ window.__ModuleLoader__.load({
         [t],
       )
 
+      // File drags are claimed before the host's document-level drop handlers.
+      // Internal thumbnail drags keep their normal React event path.
+      useEffect(() => {
+        let fileDrag = false
+        const route = (event) => {
+          const types = Array.from(event.dataTransfer?.types || [])
+          const isFile = types.includes('Files') || (event.type === 'dragleave' && fileDrag)
+          if (!isFile) return
+          event.preventDefault()
+          event.stopImmediatePropagation()
+          if (event.type === 'drop') {
+            fileDrag = false
+            setDragOver(false)
+            if (event.dataTransfer?.files?.length) void addFiles(event.dataTransfer.files)
+          } else if (event.type === 'dragleave') {
+            if (!event.relatedTarget) { fileDrag = false; setDragOver(false) }
+          } else {
+            fileDrag = true
+            setDragOver(true)
+          }
+        }
+        const names = ['dragenter', 'dragover', 'dragleave', 'drop']
+        for (const name of names) window.addEventListener(name, route, true)
+        return () => { for (const name of names) window.removeEventListener(name, route, true) }
+      }, [addFiles])
+
       const removeItem = useCallback((id) => {
         replacementVersionsRef.current.delete(id)
         setReplacingIds((prev) => {
@@ -2473,6 +2735,7 @@ window.__ModuleLoader__.load({
         })
         setItems((prev) => prev.filter((item) => item.id !== id))
         setSelected((current) => (current === id ? null : current))
+        setCropId((current) => current === id ? null : current)
       }, [])
 
       const moveItem = useCallback((from, to) => {
@@ -2498,6 +2761,7 @@ window.__ModuleLoader__.load({
         replacementVersionsRef.current.clear()
         setReplacingIds(new Set())
         setItems([])
+        setCropId(null)
         setSelected(null)
         setNotice(null)
         fitRef.current = ''
@@ -2532,14 +2796,16 @@ window.__ModuleLoader__.load({
           // dismisses the innermost surface, never the whole editor.
           if (popoverCount > 0) return
           event.stopPropagation()
-          if (sheetOpen) setSheetOpen(false)
+          if (cropId !== null) { if (!busy) setCropId(null) }
+          else if (editingId !== null) setEditingId(null)
+          else if (sheetOpen) setSheetOpen(false)
           else if (guideOpen) setGuideOpen(false)
           else if (freeMode) setFreeMode(false)
           else onClose()
         }
         document.addEventListener('keydown', onKeyDown, true)
         return () => document.removeEventListener('keydown', onKeyDown, true)
-      }, [onClose, sheetOpen, guideOpen, freeMode])
+      }, [onClose, sheetOpen, guideOpen, freeMode, editingId, cropId, busy])
 
       // Live preview: one relayout and repaint per displayed frame. The view
       // transform is re-fitted whenever the layout size changes, so a new
@@ -2758,6 +3024,7 @@ window.__ModuleLoader__.load({
         if (preview === null) return undefined
         const onWheel = (event) => {
           event.preventDefault()
+          if (cropId !== null) return
           // In free edit a wheel over the selected frame scales that image;
           // everywhere else it still zooms the view.
           if (freeMode) {
@@ -2785,7 +3052,7 @@ window.__ModuleLoader__.load({
         }
         preview.addEventListener('wheel', onWheel, { passive: false })
         return () => preview.removeEventListener('wheel', onWheel)
-      }, [freeMode, patchItem, selected, view, zoomTo])
+      }, [freeMode, patchItem, selected, view, zoomTo, cropId])
 
       const onPointerDown = useCallback(
         (event) => {
@@ -2807,6 +3074,11 @@ window.__ModuleLoader__.load({
             (block) => block.kind === 'image' && lx >= block.x && lx <= block.x + block.width && ly >= block.y && ly <= block.y + block.height,
           )
           const item = hit === undefined ? undefined : ready[hit.index]
+          if (editingId !== null) {
+            dragRef.current = { mode: 'view', startX: event.clientX, startY: event.clientY, originX: view.x, originY: view.y }
+            preview.classList.add('dim-panning')
+            return
+          }
           if (freeMode) {
             // Free edit: dragging an image moves its own frame, and empty space
             // still pans the view. `unitScale` converts a screen delta into the
@@ -2843,7 +3115,7 @@ window.__ModuleLoader__.load({
           if (item !== undefined) setSelected(item.id)
           preview.classList.add('dim-panning')
         },
-        [freeMode, view.x, view.y, view.zoom],
+        [freeMode, editingId, view.x, view.y, view.zoom],
       )
 
       const onPointerMove = useCallback((event) => {
@@ -2965,8 +3237,19 @@ window.__ModuleLoader__.load({
         return () => observer.disconnect()
       }, [resetView])
 
+      useEffect(() => {
+        if (editingId !== null && !items.some((item) => item.id === editingId && item.bitmap)) setEditingId(null)
+      }, [editingId, items])
+
+      const cropItem = items.find((item) => item.id === cropId)
+      const applyCrop = (crop) => {
+        if (!cropItem || busy) return
+        const area = cropPixels(cropItem.bitmap, crop)
+        patchItem(cropItem.id, { crop, width: area.width, height: area.height, zoom: 1, offsetX: 0, offsetY: 0 })
+        setCropId(null)
+      }
       const empty = items.length === 0
-      const disabled = busy || empty || replacingIds.size > 0
+      const disabled = busy || empty || replacingIds.size > 0 || cropId !== null || editingId !== null
       /** A replacement in flight is the only thing the footer still reports. */
       const busyHint = replacingIds.size > 0 ? t('busy.replacing') : null
       // The pill keeps its last text once `notice` clears, so it can leave
@@ -3014,7 +3297,7 @@ window.__ModuleLoader__.load({
       // The free-edit frame of the selected image, in the window's own pixels.
       const ready = items.filter((item) => item.bitmap)
       const selectedIndex = ready.findIndex((item) => item.id === selected)
-      const selectedBlock = freeMode && layout !== null && selectedIndex >= 0
+      const selectedBlock = freeMode && editingId === null && layout !== null && selectedIndex >= 0
         ? layout.blocks.find((block) => block.kind === 'image' && block.index === selectedIndex) || null
         : null
       const screenScale = rasterScale * view.zoom
@@ -3178,7 +3461,23 @@ window.__ModuleLoader__.load({
                   onPointerDown: onFreeHandleDown(corner),
                 }))),
               ),
-              empty ? null : h('div', { className: 'dim-free-actions', onPointerDown: (event) => event.stopPropagation() },
+              editingId !== null && layout ? (() => {
+                const index = ready.findIndex((item) => item.id === editingId)
+                const frame = layout.blocks.find((block) => block.kind === 'image' && block.index === index)
+                return index >= 0 && frame ? h(AnnotationOverlay, { key: editingId, item: ready[index], frame, view, rasterScale, onChange: (annotations) => patchItem(editingId, { annotations }), onCancel: () => setEditingId(null), onApply: () => setEditingId(null) }) : null
+              })() : null,
+              cropItem ? h(CropOverlay, { key: cropItem.id, item: cropItem, saving: busy, onCancel: () => setCropId(null), onApply: applyCrop }) : null,
+              empty || editingId !== null || cropId !== null ? null : h('div', { className: 'dim-free-actions', onPointerDown: (event) => event.stopPropagation() },
+                h('button', {
+                  type: 'button', className: 'dim-free-btn', disabled: replacingIds.size > 0 || busy,
+                  title: t('crop.enter'),
+                  onClick: () => setCropId(selected && items.some((item) => item.id === selected) ? selected : items[0].id),
+                }, h(Glyph, { name: 'crop', size: 14 }), t('crop.enter')),
+                h('button', {
+                  type: 'button', className: 'dim-free-btn', disabled: replacingIds.size > 0 || busy,
+                  title: t('edit.annotate'),
+                  onClick: () => setEditingId(selected && items.some((item) => item.id === selected && item.bitmap) ? selected : items.find((item) => item.bitmap)?.id ?? null),
+                }, h(Glyph, { name: 'pen', size: 14 }), t('edit.annotate')),
                 freeMode ? h('button', { type: 'button', className: 'dim-free-btn', onClick: resetFreeBoxes }, h(Glyph, { name: 'reset', size: 14 }), t('free.reset')) : null,
                 h('button', {
                   type: 'button', className: 'dim-free-btn', 'aria-pressed': freeMode,
