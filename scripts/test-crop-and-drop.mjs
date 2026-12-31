@@ -80,4 +80,50 @@ listeners.get('dragover')(internal)
 assert.equal(internal.stopped, false)
 cleanup()
 assert.equal(listeners.size, 0)
-console.log('Crop restoration, rendering, file-drop routing, internal drag, and listener cleanup passed.')
+
+// Annotation presses belong to the drawing surface. A press outside the image
+// or with a secondary button must not reach the preview's pan handler.
+const downSource = between('      const down = (event) => {', '\n      const move = (event) => {')
+const press = (button) => {
+  const event = {
+    button, pointerId: 1, stopped: false, prevented: false, captured: null,
+    stopPropagation() { event.stopped = true },
+    preventDefault() { event.prevented = true },
+    currentTarget: { setPointerCapture(id) { event.captured = id } },
+  }
+  return event
+}
+const makeDown = (pointResult, gesture = { current: null }) => ({
+  gesture,
+  down: vm.runInNewContext(`${downSource}\n;down`, {
+    point: () => pointResult, gesture, tool: 'rect', color: '#ff2020', width: 4,
+  }),
+})
+{
+  const { down, gesture } = makeDown(null)
+  const outside = press(0)
+  down(outside)
+  assert.equal(outside.stopped, true, 'A drawing-tool press outside the image must not pan the preview')
+  assert.equal(outside.prevented, false)
+  assert.equal(gesture.current, null)
+}
+{
+  const { down, gesture } = makeDown({ x: 10, y: 20 })
+  const secondary = press(2)
+  down(secondary)
+  assert.equal(secondary.stopped, true, 'A secondary-button press must not pan the preview while drawing')
+  assert.equal(gesture.current, null)
+}
+{
+  const { down, gesture } = makeDown({ x: 10, y: 20 })
+  const primary = press(0)
+  down(primary)
+  assert.equal(primary.stopped, true)
+  assert.equal(primary.prevented, true)
+  assert.equal(primary.captured, 1)
+  assert.equal(gesture.current.tool, 'rect')
+  assert.equal(gesture.current.color, '#ff2020')
+  assert.equal(gesture.current.width, 4)
+  assert.deepEqual(Array.from(gesture.current.points, (point) => ({ ...point })), [{ x: 10, y: 20 }])
+}
+console.log('Crop restoration, rendering, annotation pointer capture, file-drop routing, internal drag, and listener cleanup passed.')

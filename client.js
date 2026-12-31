@@ -2365,10 +2365,14 @@ window.__ModuleLoader__.load({
         return { x: source.x + clamp((x - dx) / dw, 0, 1) * source.width, y: source.y + clamp((y - dy) / dh, 0, 1) * source.height }
       }
       const down = (event) => {
+        // The drawing surface owns every press here. Only the explicit Move
+        // tool lets pointer events through to the preview to pan the view.
+        event.stopPropagation()
         if (event.button !== 0) return
         const pos = point(event, true)
         if (!pos) return
-        event.preventDefault(); event.stopPropagation(); event.currentTarget.setPointerCapture(event.pointerId)
+        event.preventDefault()
+        event.currentTarget.setPointerCapture(event.pointerId)
         gesture.current = { tool, color, width: Number(width) || 1, points: [pos] }
       }
       const move = (event) => {
